@@ -28,7 +28,7 @@ const ALPHA_NUMERIC_CHARACTERS = "a-zA-ZÀ-ž,0-9"
 const ALPHA_NUMERIC_CHARACTERS_WITHOUT_DIACRITICS = "a-zA-Z,0-9"
 
 // Special symbols supported in content, suffix and annotations (wide range of special characters, as well as +, -, /, *, %, &, =, currency symbols, periods (.), relative operators (<,>), etc., BUT not braces!)
-const SPECIAL_SYMBOLS = "'’,;.<>+~:\\-*/%&=@$£€¤§\"#!`\\|"
+const SPECIAL_SYMBOLS = "'’,;.<>+~:\\-–—*/%&=@$£€¤§\"#!`\\|"
 
 // Word pattern for regular expressions (including parentheses, spaces, square brackets, and all symbols contained in SPECIAL_SYMBOLS).
 const WORDS_WITH_PARENTHESES = "[" + ALPHA_NUMERIC_CHARACTERS + SPECIAL_SYMBOLS + "\\(\\)\\[\\]\\s]+"

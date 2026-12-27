@@ -1044,6 +1044,24 @@ func TestSpecialCharacters(t *testing.T) {
 
 }
 
+func TestComponentPairWithEnAndEmDashes(t *testing.T) {
+	const property = "requirements (Public Law 106–554—Appendix C)"
+	text := "E(review process) { F(includes) P(committees [OR] panels) [AND] F(satisfies) P(" + property + ") }"
+
+	nodes, err := ParseStatement(text)
+	if err.ErrorCode != tree.PARSING_NO_ERROR {
+		t.Fatal("Parsing returned error: ", err)
+	}
+	if len(nodes) != 1 || nodes[0].LogicalOperator != tree.AND {
+		t.Fatal("Expected one component pair joined by AND")
+	}
+
+	right := nodes[0].Right.Entry.([]*tree.Node)[0].Entry.(*tree.Statement)
+	if got := right.ConstitutingProperties.Entry; got != property {
+		t.Errorf("Parsed property = %q, want %q", got, property)
+	}
+}
+
 /*
 Tests whether parser does not mistakenly pick up component properties (e.g., A,p) as components (e.g., A).
 */
